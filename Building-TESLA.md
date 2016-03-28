@@ -30,19 +30,6 @@ You can enable CCache by passing `-D CMAKE_C_COMPILER=/usr/local/libexec/ccache/
 `-D CMAKE_CXX_COMPILER=/usr/local/libexec/ccache/c++`, etc., to CMake.
 
 
-### Fixups
-
-After building Clang, it's important that you **delete `limits.h`**.
-Old versions of Clang had a bug in the `limits.h` that they produced (they failed to properly
-`#include_next <limits.h>`), so you must delete the buggy version:
-
-```sh
-[~/llvm/build]$ rm lib/clang/3.3*/include/limits.h lib/clang/3.3*/include/std*.h
-```
-
-If you do not delete `limits.h`, you will see FreeBSD compile errors about `LONG_BIT` not being defined.
-
-
 
 ## Build TESLA
 
