@@ -59,3 +59,6 @@ Release$ cmake -G Ninja \
   ..
 Release$ ninja
 ```
+
+(or use `-D CMAKE_C_COMPILER=/usr/local/libexec/ccache/cc` and `-D CMAKE_CXX_COMPILER=/usr/local/libexec/ccache/c++` as above)
+
